@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quản trị</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Bảng điều khiển (Admin)</h1>
+    <div style="display:flex; gap:8px;">
+      <button class="btn secondary" id="resetDemoBtn">Reset dữ liệu demo</button>
+      <button class="btn secondary" id="logoutBtn">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- USERS -->
+    <section class="card">
+      <h2 class="h2">Quản lý người dùng</h2>
+      <form id="userForm">
+        <div class="row">
+          <div>
+            <label for="u_name">Họ tên</label>
+            <input id="u_name" type="text" required />
+          </div>
+          <div>
+            <label for="u_email">Email</label>
+            <input id="u_email" type="email" required />
+          </div>
+          <div>
+            <label for="u_role">Vai trò</label>
+            <select id="u_role">
+              <option>User</option>
+              <option>Admin</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-12">
+          <button class="btn" type="submit" id="userSaveBtn">Lưu</button>
+          <button class="btn secondary" type="button" id="userCancelBtn" style="display:none;">Hủy sửa</button>
+        </div>
+      </form>
+
+      <div class="mt-12"></div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>Vai trò</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="card">
+      <h2 class="h2">Quản lý sản phẩm</h2>
+      <form id="prodForm">
+        <div class="row">
+          <div>
+            <label for="p_name">Tên</label>
+            <input id="p_name" type="text" required />
+          </div>
+          <div>
+            <label for="p_price">Giá (VND)</label>
+            <input id="p_price" type="number" min="0" step="1000" placeholder="100000" required />
+          </div>
+          <div>
+            <label for="p_image">Ảnh (URL hoặc assets/img/...)</label>
+            <input id="p_image" type="text" placeholder="assets/img/macbook_pro_m4.avif" />
+          </div>
+        </div>
+        <label for="p_desc">Mô tả</label>
+        <input id="p_desc" type="text" placeholder="Mô tả ngắn gọn..." />
+        <div class="mt-12">
+          <button class="btn" type="submit" id="prodSaveBtn">Lưu</button>
+          <button class="btn secondary" type="button" id="prodCancelBtn" style="display:none;">Hủy sửa</button>
+        </div>
+      </form>
+
+      <div class="mt-12"></div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Mô tả</th>
+            <th>Ảnh</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="prodTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="assets/js/admin.js?v=4"></script>
+</body>
+</html>
+
